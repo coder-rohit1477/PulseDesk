@@ -3,6 +3,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { StatusBadge } from "@/components/shared/StatusBadge"
 import { PriorityBadge } from "@/components/shared/PriorityBadge"
 import { SLABadge } from "@/components/shared/SLABadge"
+import { SentimentBadge } from "@/components/ai/SentimentBadge"
 import type { TicketListItem } from "@/types/ticket"
 
 function timeAgo(date: Date) {
@@ -36,6 +37,7 @@ export function TicketTable({ tickets }: { tickets: TicketListItem[] }) {
           <TableHead className="w-[140px]">Customer</TableHead>
           <TableHead className="w-[120px]">Assignee</TableHead>
           <TableHead className="w-[80px]">SLA</TableHead>
+          <TableHead className="w-[70px]">Mood</TableHead>
           <TableHead className="w-[90px]">Created</TableHead>
         </TableRow>
       </TableHeader>
@@ -66,6 +68,7 @@ export function TicketTable({ tickets }: { tickets: TicketListItem[] }) {
                 firstResponseAt={ticket.firstResponseAt?.toISOString() ?? null}
               />
             </TableCell>
+            <TableCell><SentimentBadge score={ticket.sentimentScore} /></TableCell>
             <TableCell className="text-xs text-muted-foreground">{timeAgo(ticket.createdAt)}</TableCell>
           </TableRow>
         ))}

@@ -150,6 +150,8 @@ export async function sendReply(input: unknown): Promise<ActionResult> {
     if (ticket.status === "pending") {
       await db.ticket.update({ where: { id: ticketId }, data: { status: "open" } })
     }
+    // Fire-and-forget sentiment analysis on customer messages
+    import("@/actions/ai").then(({ aiAnalyzeSentiment }) => aiAnalyzeSentiment(ticketId, bodyText)).catch(() => {})
   } else if (!isInternalNote) {
     // Agent reply → set first response, move to pending
     const updates: Record<string, unknown> = {}
